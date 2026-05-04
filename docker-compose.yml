@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  gtm-server:
+    image: gcr.io/cloud-tagging-10302018/gtm-cloud-image:latest
+    container_name: tavardt_gtm_server
+    restart: always
+    environment:
+      CONTAINER_CONFIG: ${GTM_PREVIEW_CONTAINER_CONFIG}
+      RUN_AS_PREVIEW_SERVER: "true"
+    ports:
+      - "8080:8080"
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  gtm-tagging:
+    image: gcr.io/cloud-tagging-10302018/gtm-cloud-image:latest
+    container_name: tavardt_gtm_tagging
+    restart: always
+    environment:
+      CONTAINER_CONFIG: ${GTM_PRIMARY_CONTAINER_CONFIG}
+      PREVIEW_SERVER_URL: ${GTM_PREVIEW_SERVER_URL}
+    ports:
+      - "8081:8080"
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
