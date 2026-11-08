@@ -3,13 +3,14 @@
 <div align="center">
   <p>Secure Docker infrastructure and best practices for Google Tag Manager Server-Side implementations.</p>
   <p>
-    <a href="#-english">🇺🇸 English</a> | 
-    <a href="#-português">🇧🇷 Português</a>
+    <a href="#english">🇺🇸 English</a> | 
+    <a href="#português">🇧🇷 Português</a>
   </p>
 </div>
 
 ***
 
+<a id="english"></a>
 ## 🇺🇸 English
 
 ### Overview
@@ -36,6 +37,7 @@ Looking for elite B2B infrastructure and high-ticket digital engineering?
 
 ***
 
+<a id="português"></a>
 ## 🇧🇷 Português
 
 ### Visão Geral
